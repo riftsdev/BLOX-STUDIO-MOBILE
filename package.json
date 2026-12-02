@@ -1,0 +1,45 @@
+{
+  "name": "blox-studio-mobile",
+  "version": "0.2.0",
+  "description": "Independent Luau scene editor",
+  "author": "KG Digital Studio",
+  "main": "desktop.cjs",
+  "private": true,
+  "scripts": {
+    "build": "node prepare.cjs",
+    "build:windows": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "three": "0.160.0",
+    "luau-web": "1.5.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "build": {
+    "appId": "studio.kgdigital.blox",
+    "productName": "Blox Studio Mobile",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop.cjs",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "Blox-Studio-${version}-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
