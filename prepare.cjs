@@ -6,6 +6,6 @@ async function build(){
  let html=fs.readFileSync('index.html','utf8').replaceAll('https://cdn.jsdelivr.net/npm/three@0.160.0/','./vendor/three/');
  fs.writeFileSync('www/index.html',html);
  const src=fs.readFileSync('luau-worker.js','utf8').replace('https://cdn.jsdelivr.net/npm/luau-web@1.5.1/+esm','luau-web');
- await esbuild.build({stdin:{contents:src,resolveDir:process.cwd(),sourcefile:'luau-worker.js'},outfile:'www/luau-worker.js',bundle:true,format:'esm',platform:'browser',target:'es2022',loader:{'.wasm':'binary'},logLevel:'info'});
+ await esbuild.build({stdin:{contents:src,resolveDir:process.cwd(),sourcefile:'luau-worker.js'},outfile:'www/luau-worker.js',bundle:true,format:'esm',platform:'browser',external:['node:module'],target:'es2022',loader:{'.wasm':'binary'},logLevel:'info'});
 }
 build().catch(e=>{console.error(e);process.exit(1)});
