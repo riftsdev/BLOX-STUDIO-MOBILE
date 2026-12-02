@@ -1,0 +1,8 @@
+{
+  "appId": "studio.kgdigital.blox",
+  "appName": "Blox Studio Mobile",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
