@@ -55,7 +55,7 @@ Instance={new=function(class,parent)
  p.IsA=function(self,c) return self.ClassName==c or (c=="BasePart" and (self.ClassName=="Part" or self.ClassName=="SpawnLocation")) end
  table.insert(created,p)
  return p
-end
+end}
 local function inWorld(p)
  local node=p.Parent
  for i=1,64 do
@@ -98,8 +98,8 @@ self.onmessage=async ({data})=>{
   });
   // Compile user source independently so syntax errors have meaningful line numbers.
   state.loadstring(data.source,'GameScript',true);
-  if(data.mode==='check'){self.postMessage({type:'done',parts:[],checked:true});return}
   const run=state.loadstring(prelude+'\nlocal function __gameScript()\n'+data.source+'\nend\n__gameScript()\nsnapshot()','BloxRuntime',true);
+  if(data.mode==='check'){self.postMessage({type:'done',parts:[],checked:true});return}
   await run();
   self.postMessage({type:'done',parts});
  }catch(e){self.postMessage({type:'error',text:String(e?.message||e)})}
